@@ -15,7 +15,7 @@ python3 -m unittest discover -s _tests
 python3 -m http.server --bind 127.0.0.1 8080
 ```
 
-The root HTML files and `sitemap.xml` are the publishable outputs. Keep them alongside the source so the existing branch-based GitHub Pages setup still works without a different deployment pipeline. No Python or npm packages are needed for the build or static tests. Set `lastmod` to the project's actual content update date, not the build date.
+GitHub Pages publishes from the root (`/`) of `master`. Commit the generated HTML files and `sitemap.xml` alongside their sources on that branch. No Python or npm packages are needed for the build or static tests. Set `lastmod` to the project's actual content update date, not the build date.
 
 Optional browser gate: with Python Playwright and its Chromium installed, run `python3 _tests/browser_smoke.py`. To use a locally installed Chrome instead, set `PORTFOLIO_CHROME` to its executable. The check uses a temporary browser profile and a loopback server; it exercises project navigation, keyboard image zoom, desktop/mobile cover selection, and reading with JavaScript disabled. It fails on external page requests or browser errors.
 
