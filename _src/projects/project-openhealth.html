@@ -1,0 +1,18 @@
+<img class="portfolio-detail-cover" src="img/projects/openhealth-cover.jpg" width="720" height="720" alt="Abstract cover art for OpenHealth" loading="lazy" decoding="async" />
+<h2>Overview</h2>
+<p>OpenHealth is an iOS and iPadOS 17+ app for exporting your own Apple Health data. It reads from HealthKit only after an explicit user action, never writes to it, and does not collect any data itself. The project is in active development: the core logic is covered by tests, while full Xcode and on-device verification is still underway.</p>
+<h2>Highlights</h2>
+<ul class="portfolio-detail-highlights">
+  <li>Read-only HealthKit access covering quantity and category metrics, plus workouts, workout routes, ECG and activity summaries.</li>
+  <li>Exports to CSV, versioned JSON (schema v1) and GPX for workout routes.</li>
+  <li>Delivers files to Local Files, iCloud Drive or a REST API over HTTPS.</li>
+  <li>Credentials are stored as Keychain references only, and workout routes — which contain precise location — are off by default.</li>
+  <li>Scheduled exports (hourly, daily, weekly or monthly) run on a best-effort basis through background app refresh.</li>
+  <li>Foundation-only core domain with no third-party runtime dependencies, backed by a 91-test suite.</li>
+</ul>
+<h2>Stack</h2>
+<div class="service-tags portfolio-detail-stack"><span>Swift</span><span>SwiftUI</span><span>HealthKit</span><span>Keychain</span><span>BackgroundTasks</span><span>Swift Package Manager</span></div>
+<figure class="portfolio-detail-figure">
+  <img src="img/projects/openhealth-icon.png" width="512" height="512" alt="OpenHealth app icon" loading="lazy" decoding="async" />
+  <figcaption>The OpenHealth app icon.</figcaption>
+</figure>

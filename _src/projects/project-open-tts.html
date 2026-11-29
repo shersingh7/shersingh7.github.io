@@ -1,0 +1,18 @@
+<img class="portfolio-detail-cover" src="img/projects/open-tts-cover.jpg" width="720" height="720" alt="Abstract cover art for Open TTS" loading="lazy" decoding="async" />
+<h2>Overview</h2>
+<p>Open TTS runs text-to-speech entirely on your Mac, with no cloud calls. A local Python server runs MLX-optimized inference for three models — Kokoro, Qwen3-TTS and Fish Audio S2 Pro — and a Chrome MV3 extension lets you select text on any page and hear it. It requires an Apple Silicon Mac (M1 or later) on macOS 14+.</p>
+<h2>Highlights</h2>
+<ul class="portfolio-detail-highlights">
+  <li>Switch between Kokoro (82M parameters, the lightweight default), Qwen3-TTS and Fish Audio S2 Pro; only one model is held in memory at a time and swaps on demand.</li>
+  <li>All processing happens locally — text never leaves the machine.</li>
+  <li>19 preset voices for Kokoro, 9 for Qwen3-TTS, and SSML voice tags for Fish; Qwen3 adds English, Chinese, Japanese and Korean with auto-detect.</li>
+  <li>Chrome extension with a right-click “Read with Open TTS” action (works in PDFs), Alt+Shift+R / Alt+Shift+P shortcuts, and per-site widget hiding.</li>
+  <li>Start and stop the server straight from the extension popup via a native messaging host — no terminal needed day to day.</li>
+  <li>Long selections play progressively in a dedicated Reader tab; failed passages stop with a visible error instead of silently skipping or replaying content.</li>
+</ul>
+<h2>Stack</h2>
+<div class="service-tags portfolio-detail-stack"><span>Python</span><span>FastAPI</span><span>MLX</span><span>MLX Audio</span><span>Chrome MV3</span><span>JavaScript</span><span>Web Audio API</span></div>
+<figure class="portfolio-detail-figure">
+  <img src="img/projects/open-tts-icon.png" width="256" height="256" alt="Open TTS Chrome extension icon" loading="lazy" decoding="async" />
+  <figcaption>The Open TTS Chrome extension icon.</figcaption>
+</figure>

@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "project-open-tts",
+    "title": "Open TTS",
+    "eyebrow": "Python · MLX · Chrome Extension",
+    "description": "Fully local, multi-model text-to-speech for Apple Silicon, with a Chrome extension. Kokoro, Qwen3-TTS and Fish Audio S2 Pro via MLX.",
+    "repo": "https://github.com/shersingh7/open-tts",
+    "lastmod": "2026-09-29",
+    "lead": "Fully local, multi-model text-to-speech for Apple Silicon, with a Chrome extension that reads any selected text aloud.",
+    "cover": "img/projects/open-tts-cover.jpg",
+    "cover_alt": "Abstract cover art for Open TTS",
+    "summary": "Fully local, multi-model text-to-speech for Apple Silicon, with a Chrome extension."
+  },
+  {
+    "slug": "project-qmd-mlx-search",
+    "title": "QMD MLX Search",
+    "eyebrow": "TypeScript · Python · MLX",
+    "description": "On-device hybrid search over notes and docs, with MLX-native embeddings. Builds on the open-source QMD project.",
+    "repo": "https://github.com/shersingh7/qmd-mlx-search",
+    "lastmod": "2026-09-29",
+    "lead": "On-device hybrid search over notes and docs, extending the open-source QMD project with MLX-native embeddings for Apple Silicon.",
+    "cover": "img/projects/qmd-mlx-search-cover.jpg",
+    "cover_alt": "Abstract cover art for QMD MLX Search",
+    "summary": "On-device hybrid search over notes and docs, with MLX-native embeddings."
+  },
+  {
+    "slug": "project-volume-booster-pro",
+    "title": "Volume Booster Pro",
+    "eyebrow": "Chrome Extension · Web Audio",
+    "description": "A Manifest V3 Chrome extension for per-tab volume control from 0% to 600%, built on the Web Audio API.",
+    "repo": "https://github.com/shersingh7/volume-booster-pro",
+    "lastmod": "2026-09-29",
+    "lead": "Per-tab volume control up to 600% for Chrome, with a compact popup and clear status feedback.",
+    "cover": "img/projects/volume-booster-pro-cover.jpg",
+    "cover_alt": "Abstract cover art for Volume Booster Pro",
+    "summary": "Per-tab volume control for Chrome, up to 600%."
+  },
+  {
+    "slug": "project-openhealth",
+    "title": "OpenHealth",
+    "eyebrow": "Swift · SwiftUI · HealthKit",
+    "description": "Private, local-first Apple Health export for iPhone and iPad. Read-only HealthKit access with CSV, JSON and GPX export.",
+    "repo": "https://github.com/shersingh7/OpenHealth",
+    "lastmod": "2026-09-29",
+    "lead": "Private, local-first Apple Health export for iPhone and iPad — you choose what to read and where the files go.",
+    "cover": "img/projects/openhealth-cover.jpg",
+    "cover_alt": "Abstract cover art for OpenHealth",
+    "summary": "Private, local-first Apple Health export for iPhone and iPad."
+  },
+  {
+    "slug": "portfolio-item1",
+    "title": "Chat App",
+    "eyebrow": "Android · Kotlin · Firebase",
+    "description": "A one-to-one Android chat app in Kotlin, with Firebase Authentication and messages synced live through Firebase Realtime Database.",
+    "repo": "https://github.com/shersingh7/ChatApp",
+    "lastmod": "2026-09-07",
+    "list_tags": "Kotlin, Firebase"
+  },
+  {
+    "slug": "portfolio-item2",
+    "title": "Google Lens Clone",
+    "eyebrow": "Android · Java · ML Kit",
+    "description": "An Android visual-search app that labels objects, reads text and scans barcodes on-device with ML Kit, then searches the web for what it finds.",
+    "repo": "https://github.com/shersingh7/Google-Lens-Clone",
+    "lastmod": "2026-09-07",
+    "list_tags": "Android, ML Kit"
+  },
+  {
+    "slug": "portfolio-item3",
+    "title": "Weather App",
+    "eyebrow": "Android · Java · REST API",
+    "description": "A Java Android app that shows current weather for your location or any place you search, using WeatherAPI.com and Retrofit.",
+    "repo": "https://github.com/shersingh7/Android-Weather-App",
+    "lastmod": "2026-09-07",
+    "list_tags": "Android, REST API"
+  },
+  {
+    "slug": "portfolio-item4",
+    "title": "Desi Khanna",
+    "eyebrow": "Full-Stack · Node.js · MongoDB",
+    "description": "An Indian food-ordering site built with Node.js, Express and MongoDB, with accounts, a clerk role for managing meals, and a session-based cart.",
+    "repo": "https://github.com/shersingh7/WEB322-ASSIGNMENT-DAVINDER_VERMA",
+    "lastmod": "2026-09-07",
+    "list_tags": "Node.js, MongoDB"
+  }
+]

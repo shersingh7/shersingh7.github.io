@@ -3,6 +3,10 @@
    Dark theme with red, blue and gold accents
    ============================================ */
 
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 500; font-display: swap; src: url('../fonts/inter-v20-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Orbitron'; font-style: normal; font-weight: 700 900; font-display: swap; src: url('../fonts/orbitron-v35-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Share Tech Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/sharetechmono-v16-latin.woff2') format('woff2'); }
+
 /* --- Design Tokens --- */
 :root {
   --bg:          #050508;
@@ -45,7 +49,8 @@
 
 /* --- Reset --- */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { -webkit-font-smoothing: antialiased; overflow-x: clip; }
+html { -webkit-font-smoothing: antialiased; overflow-x: clip; scroll-padding-top: var(--nav-height); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
@@ -70,9 +75,10 @@ ul { list-style: none; }
 }
 .cursor-glow.active { opacity: 1; }
 
-/* --- Starfield Canvas --- */
-.starfield-canvas {
-  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+/* Static, browser-cached texture: no canvas allocation or idle animation loop. */
+.starfield {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: url('../img/starfield.svg') repeat;
 }
 
 /* --- Utility --- */
@@ -88,12 +94,10 @@ ul { list-style: none; }
   font-weight: 800; line-height: 1.1; color: var(--text); letter-spacing: 0.02em;
 }
 
-/* --- Reveal Animation --- */
-.reveal {
-  opacity: 0; transform: translateY(40px) scale(0.97);
-  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
-}
-.reveal.visible { opacity: 1; transform: translateY(0) scale(1); }
+/* Content is readable before JS, with JS disabled, or if observation is unavailable. */
+.reveal { transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
+.reveal-pending:not(:focus-within) { opacity: 0; transform: translateY(24px); }
+:focus-visible { outline: 2px solid var(--holo); outline-offset: 4px; }
 
 /* --- Buttons --- */
 .btn {
@@ -196,21 +200,11 @@ ul { list-style: none; }
     radial-gradient(ellipse 80% 60% at 50% 0%, var(--sith-glow) 0%, transparent 50%),
     radial-gradient(ellipse 40% 30% at 80% 80%, var(--holo-glow) 0%, transparent 40%),
     linear-gradient(180deg, var(--bg) 0%, transparent 30%, transparent 70%, var(--bg) 100%);
-  animation: heroPulse 6s ease-in-out infinite alternate;
-}
-@keyframes heroPulse {
-  0% { opacity: 0.8; }
-  100% { opacity: 1; filter: brightness(1.2); }
 }
 
 .hero-content {
   position: relative; z-index: 2; text-align: center;
   max-width: 800px; padding: 0 1.5rem;
-  animation: heroEntrance 1.2s var(--ease-out) 0.3s both;
-}
-@keyframes heroEntrance {
-  from { opacity: 0; transform: translateY(60px) scale(0.9); filter: blur(10px); }
-  to   { opacity: 1; transform: translateY(0) scale(1);     filter: blur(0); }
 }
 
 .hero-eyebrow {
@@ -223,14 +217,6 @@ ul { list-style: none; }
   font-weight: 900; line-height: 0.95; letter-spacing: 0.04em;
   color: var(--text); margin-bottom: 1.5rem;
   text-shadow: 0 0 40px rgba(255,255,255,0.05);
-}
-.hero-title .char {
-  display: inline-block;
-  animation: charReveal 0.5s var(--ease-out) both;
-}
-@keyframes charReveal {
-  from { opacity: 0; transform: translateY(20px); filter: blur(4px); color: var(--holo); }
-  to   { opacity: 1; transform: translateY(0);   filter: blur(0);   color: var(--text); }
 }
 
 .hero-sub {
@@ -390,7 +376,9 @@ ul { list-style: none; }
   transition: transform 0.6s var(--ease-out), filter 0.6s var(--ease-out);
 }
 .portfolio-card:hover .portfolio-card-image img { transform: scale(1.1); filter: brightness(0.7) saturate(1.2); }
+.portfolio-card-image picture { display: block; height: 100%; }
 .portfolio-card-overlay {
+  pointer-events: none;
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
   background: rgba(212, 33, 61, 0.3); opacity: 0; transition: opacity 0.3s ease;
   z-index: 2; font-size: 1.5rem; color: #fff;
@@ -446,26 +434,16 @@ ul { list-style: none; }
 /* ============================================
    Lightbox
    ============================================ */
-.lightbox {
-  position: fixed; inset: 0; z-index: 10000;
-  background: rgba(5, 5, 8, 0.95); backdrop-filter: blur(20px);
-  display: flex; align-items: center; justify-content: center;
-  opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+.image-zoom { display: block; width: 100%; background: none; border: 0; cursor: zoom-in; }
+.lightbox:not([open]) { display: none; }
+.lightbox[open] {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  border: 0; background: transparent; color: var(--text); display: grid; place-items: center;
 }
-.lightbox.active { opacity: 1; pointer-events: all; }
-.lightbox-img {
-  max-width: 90vw; max-height: 85vh; border-radius: var(--radius-md);
-  border: 1px solid var(--border); transform: scale(0.9);
-  transition: transform 0.4s var(--ease-out);
-  box-shadow: 0 0 60px var(--sith-glow);
-}
-.lightbox.active .lightbox-img { transform: scale(1); }
-.lightbox-close {
-  position: absolute; top: 2rem; right: 2rem; background: none; border: none;
-  font-size: 2rem; color: var(--sith); cursor: pointer;
-  transition: color 0.3s ease, transform 0.3s ease;
-}
-.lightbox-close:hover { color: #fff; transform: rotate(90deg); }
+.lightbox::backdrop { background: rgba(5,5,8,.95); }
+.lightbox-img { max-width: 90vw; max-height: 85vh; object-fit: contain; border-radius: var(--radius-md); }
+.lightbox-close { position: absolute; top: 1rem; right: 1rem; padding: .25rem 1rem; font-size: 2rem;
+  background: var(--bg-card); border: 1px solid var(--border); color: var(--text); cursor: pointer; }
 
 /* ============================================
    Portfolio Detail Pages
@@ -500,13 +478,18 @@ ul { list-style: none; }
    ============================================ */
 @media (max-width: 900px) {
   .about-grid { grid-template-columns: 1fr; text-align: center; }
-  .about-image { max-width: 360px; margin: 0 auto; }
+  /* A percentage-width lazy portrait in an auto-margin grid item otherwise
+     starts at 0×0, moving every subsequent anchor when it decodes. */
+  .about-image { width: 100%; max-width: 360px; margin: 0 auto; }
   .about-content .section-eyebrow, .about-content .section-title { text-align: center; }
   .about-stats { justify-content: center; }
 }
 @media (max-width: 768px) {
-  .nav-toggle { display: flex; }
-  .nav-links {
+  .nav:not([data-menu-ready]) .nav-links { gap: .55rem; }
+  .nav:not([data-menu-ready]) .nav-link { font-size: clamp(.58rem, 2.4vw, .8rem); }
+  .nav[data-menu-ready] .nav-toggle { display: flex; }
+  .nav[data-menu-ready] .nav-links {
+    height: 100vh; height: 100dvh; visibility: hidden;
     position: fixed; inset: 0; background: rgba(5,5,8,0.97);
     backdrop-filter: blur(24px); flex-direction: column;
     align-items: center; justify-content: center; gap: 2.5rem;
@@ -514,7 +497,7 @@ ul { list-style: none; }
     transition: transform 0.5s var(--ease-out), opacity 0.4s ease;
     pointer-events: none;
   }
-  .nav-links.open { transform: translateY(0); opacity: 1; pointer-events: all; }
+  .nav[data-menu-ready] .nav-links.open { visibility: visible; transform: translateY(0); opacity: 1; pointer-events: all; }
   .nav-link { font-size: 1.1rem; }
   .services-grid { grid-template-columns: 1fr; }
   .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
@@ -535,8 +518,9 @@ ul { list-style: none; }
 
 /* --- Reduced motion --- */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-  .reveal { filter: none; transform: none; opacity: 1; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal-pending:not(:focus-within) { transform: none; opacity: 1; }
+  .cursor-glow { display: none; }
 }
 /* --- Inline SVG icons (replaces Font Awesome) --- */
 .icon { width: 1em; height: 1em; display: inline-block; fill: currentColor; }
