@@ -1,0 +1,18 @@
+<img class="portfolio-detail-cover" src="img/projects/qmd-mlx-search-cover.jpg" width="720" height="720" alt="Abstract cover art for QMD MLX Search" loading="lazy" decoding="async" />
+<h2>Overview</h2>
+<p>QMD MLX Search builds on <a href="https://github.com/tobi/qmd" target="_blank" rel="noopener">QMD</a>, an open-source local search engine for markdown notes, meeting transcripts and documentation that combines BM25 full-text search, vector search and LLM re-ranking. This fork adds a second embedding backend: a dedicated Python server that runs embedding models directly on the Apple Silicon GPU through Apple’s MLX framework, alongside QMD’s existing GGUF path.</p>
+<h2>Highlights</h2>
+<ul class="portfolio-detail-highlights">
+  <li>MLX-native embedding server supporting HuggingFace MLX models such as nomic-embed-text, bge-small and Qwen3 embeddings, with mean, CLS and last-token pooling plus L2 normalization.</li>
+  <li>Binary Float32 transport (<code>/embed-bin</code>) alongside JSON, plus optional MLX endpoints for re-ranking and query expansion.</li>
+  <li>SHA-256 embedding descriptors identify each vector space, so backend selection fails closed rather than mixing incompatible vectors.</li>
+  <li>launchd daemon supervision, readiness and memory endpoints, and idle unloading of model weights to free unified memory.</li>
+  <li>Measured on an Apple M2 Pro (32GB) with nomic-embed-text-v1.5 (768d, float16): ~3.7 ms per text at batch 1, and ~10.7 ms per batch of 32 (2,989 texts/sec) for bulk indexing.</li>
+  <li>Works with QMD’s CLI, MCP server and TypeScript SDK; the MLX backend is enabled with a single environment variable or SDK option.</li>
+</ul>
+<h2>Stack</h2>
+<div class="service-tags portfolio-detail-stack"><span>TypeScript</span><span>Python</span><span>MLX</span><span>SQLite FTS5</span><span>sqlite-vec</span><span>node-llama-cpp</span><span>MCP</span></div>
+<figure class="portfolio-detail-figure">
+  <img src="img/projects/qmd-architecture.jpg" width="1600" height="893" alt="Diagram of the QMD hybrid search pipeline: query expansion, BM25 and vector retrieval, RRF fusion and LLM re-ranking" loading="lazy" decoding="async" />
+  <figcaption>QMD’s hybrid search pipeline: query expansion, parallel BM25 and vector search, rank fusion and LLM re-ranking.</figcaption>
+</figure>

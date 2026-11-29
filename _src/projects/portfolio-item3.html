@@ -1,0 +1,16 @@
+<h2>Overview</h2>
+<p>The app reads the device location through Google Play Services, calls WeatherAPI.com’s <code>current.json</code> endpoint, and presents the current conditions on a single screen. You can also look up weather by place name instead of relying on location. Built in 2021 as an early exercise in consuming a REST API from Android.</p>
+<figure class="portfolio-detail-figure">
+  <img src="img/weather-app-screenshot.jpg" width="407" height="862" alt="Weather App on an Android emulator showing current conditions: partly cloudy, 17.5 °C, wind, humidity, UV and visibility" loading="lazy" decoding="async" />
+  <figcaption>Current conditions for the device's location, fetched from WeatherAPI.com.</figcaption>
+</figure>
+<h2>Highlights</h2>
+<ul class="portfolio-detail-highlights">
+  <li>Current conditions for the device’s location, resolved with Google Play Services location.</li>
+  <li>Lookup by place name, passed to the API as the <code>q</code> query parameter.</li>
+  <li>Shows city and country, condition, temperature, feels-like, wind speed and direction, humidity, UV index and visibility.</li>
+  <li>Networking with Retrofit and a Gson converter, mapping JSON responses into typed model classes.</li>
+  <li>Small, separated structure: a <code>RetrofitClient</code>, an <code>API</code> interface, a <code>LocationHelper</code> and dedicated models.</li>
+</ul>
+<h2>Stack</h2>
+<div class="service-tags portfolio-detail-stack"><span>Java</span><span>Android</span><span>Retrofit</span><span>Gson</span><span>Play Services Location</span><span>WeatherAPI</span></div>

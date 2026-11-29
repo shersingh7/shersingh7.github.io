@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">
+  <defs>
+    <pattern id="dust" width="97" height="83" patternUnits="userSpaceOnUse">
+      <g fill="#e6e6f3" opacity=".55"><circle cx="4" cy="28" r=".7"/><circle cx="35" cy="65" r=".5"/><circle cx="90" cy="8" r=".8"/><circle cx="52" cy="13" r=".6"/></g>
+      <circle cx="76" cy="47" r=".8" fill="#4fc3f7" opacity=".62"/>
+    </pattern>
+    <pattern id="bright" width="151" height="169" patternUnits="userSpaceOnUse">
+      <g fill="#d4213d" opacity=".75"><circle cx="23" cy="72" r="1.1"/><circle cx="96" cy="11" r=".8"/></g>
+      <g fill="#fff" opacity=".72"><circle cx="66" cy="133" r="1"/><circle cx="141" cy="89" r=".6"/></g>
+      <circle cx="8" cy="151" r=".9" fill="#4fc3f7"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="480" fill="url(#dust)"/><rect width="480" height="480" fill="url(#bright)"/>
+</svg>

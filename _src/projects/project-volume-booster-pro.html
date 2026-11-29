@@ -1,0 +1,18 @@
+<img class="portfolio-detail-cover" src="img/projects/volume-booster-pro-cover.jpg" width="720" height="720" alt="Abstract cover art for Volume Booster Pro" loading="lazy" decoding="async" />
+<h2>Overview</h2>
+<p>Volume Booster Pro is a Manifest V3 Chrome extension that routes a page’s <code>&lt;audio&gt;</code> and <code>&lt;video&gt;</code> elements through a Web Audio <code>GainNode</code>, letting you set each tab anywhere from 0% to 600%. The content script stays idle until you actually change the volume, and the extension makes no analytics or network calls.</p>
+<h2>Highlights</h2>
+<ul class="portfolio-detail-highlights">
+  <li>0%–600% gain per tab, stored locally in <code>chrome.storage.local</code> and cleared when the tab closes.</li>
+  <li>One-click presets: Mute, Normal 100%, Boost 200%, Loud 400% and Max 600%, plus arrow-key adjustment in 5% steps.</li>
+  <li>A status pill reports Ready, waiting for a gesture, no media, unavailable or error, and a warning appears above 300% where clipping becomes likely.</li>
+  <li>Works across iframes: the popup enumerates every frame on the tab and each frame builds its own audio graph.</li>
+  <li>Lightweight idle path — no polling and no <code>AudioContext</code> created until the first volume change.</li>
+  <li>No analytics, remote code or network calls; volume preferences never leave the device.</li>
+</ul>
+<h2>Stack</h2>
+<div class="service-tags portfolio-detail-stack"><span>JavaScript</span><span>Chrome MV3</span><span>Web Audio API</span><span>HTML</span><span>CSS</span><span>Node.js</span></div>
+<figure class="portfolio-detail-figure">
+  <img src="img/projects/volume-booster-pro-screenshot.jpg" width="1280" height="800" alt="Volume Booster Pro popup showing the volume slider, presets and status pill" loading="lazy" decoding="async" />
+  <figcaption>The Volume Booster Pro popup.</figcaption>
+</figure>
